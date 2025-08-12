@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+pip-selfcheck.json
+.DS_Store
+.env
+captures/
+pokemon_inventory.sqlite
+*.log

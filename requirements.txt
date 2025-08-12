@@ -1,0 +1,13 @@
+streamlit
+opencv-python-headless
+Pillow
+pytesseract
+numpy
+requests
+python-dateutil
+matplotlib
+SQLAlchemy
+pandas
+XlsxWriter
+apscheduler
+imagehash

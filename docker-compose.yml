@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pokemon-inventory:latest
+    container_name: pokemon-inventory
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=${STREAMLIT_SERVER_HEADLESS:-true}
+      - STREAMLIT_SERVER_PORT=${STREAMLIT_SERVER_PORT:-8501}
+      - TCGPLAYER_PUBLIC_KEY=${TCGPLAYER_PUBLIC_KEY:-}
+      - TCGPLAYER_PRIVATE_KEY=${TCGPLAYER_PRIVATE_KEY:-}
+      - EBAY_APP_ID=${EBAY_APP_ID:-}
+    volumes:
+      - ./captures:/app/captures
+      - ./pokemon_inventory.sqlite:/app/pokemon_inventory.sqlite
+    restart: unless-stopped
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pokemon-inventory-scheduler:latest
+    container_name: pokemon-inventory-scheduler
+    depends_on:
+      - app
+    environment:
+      - TCGPLAYER_PUBLIC_KEY=${TCGPLAYER_PUBLIC_KEY:-}
+      - TCGPLAYER_PRIVATE_KEY=${TCGPLAYER_PRIVATE_KEY:-}
+      - EBAY_APP_ID=${EBAY_APP_ID:-}
+    command: ["python", "worker.py"]
+    volumes:
+      - ./pokemon_inventory.sqlite:/app/pokemon_inventory.sqlite
+    restart: unless-stopped
